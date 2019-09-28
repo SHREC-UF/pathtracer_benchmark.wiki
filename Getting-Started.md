@@ -99,4 +99,13 @@ The second command, `scl enable devtoolset-7 bash`, is used to enable a newer ve
 
 At this point, you should have everything configured appropriately for building and running the benchmark on the servers. You will either need to do this every time you log into a server, or add these commands to your _.bashrc_ file. While the first option is a little more work, it will prevent tool conflicts in the future when you forget what you imported in your _.bashrc_.
 
+## Build the benchmark
+Fortunately, the benchmark comes with two build scripts; _build.sh_ and _quick\_build.sh_. Unfortunately, they are both a little janky. These two scripts need to be replaced with make files as soon as possible. Before you use either script, make sure that your environment is configured appropriately.
+
+The _build.sh_ script is a full build of the benchmark. It builds all of the sub-tools needed for the benchmark to run, builds the ISPC wrapper, links all of the object files, and creates the final executable. This needs to be run at least once. There will not be any output, and will take a few minutes to build.
+
+The _quick\_build.sh_ file can be used after at least one full build has been done. It's a small subset of the build steps used in the _build.sh_ script that runs a LOT faster. This is useful when you're testing changes made to the benchmark.
+
+Again, we should be working on replacing these scripts with something more stable.
+
 ## Run the benchmark
