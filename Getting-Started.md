@@ -3,7 +3,40 @@ This getting started guide assumes you are using Novo-G to build and/or run the 
 ## Download the benchmark
 The easiest way to download the benchmark, and code from GitHub in general, is to clone the repo using SSH. To do this, all you need to do is add the _public_ SSH key for your user on the system you want to us and pull the repo using the SSH version of the clone command.
 
+### Creating a SSH key
+For a more detailed explanation as what the commands are doing, or just SSH authentication in general, check out [www.ssh.com](https://www.ssh.com/ssh/keygen/). In this short explanation, we'll be using the `ssh-keygen` without arguments to create the most basic public-private key pairing.
+
+To generate your key, use the following command in an active shell:
+```
+ssh-keygen
+```
+
+This will use the default algorithm (2048-bit key RSA). Alternatively, the _-t_ flag can be used to specify the target algorithm and the _-b_ flag can be used to specify the key size (in bits). While the default settings are sufficient for our purposes, the following commands illustrate a few options:
+```
+ssh-keygen -t rsa -b 4096
+ssh-keygen -t dsa
+ssh-keygen -t ecdsa -b 521
+ssh-keygen -t ed25519
+```
+
+After you enter the `ssh-keygen` command, you'll be prompted three times. Just press enter each time without entering anything.
+
+The first prompt should ask where you would like to save your key. Unless there is a specific reason, the default location `/home/UFAD/<gatorlink>/.ssh/id_<algorithm>` is ideal. Remember where this location is, because we will be using accessing it every time we need to add this SSH key somewhere.
+
+The second prompt is to enter a passphrase. This is used to encrypt the key. While this is more secure, for our application this is optional. Hitting enter without entering a phrase will result in no passphrase used. The third prompt should just be confirming the passphrase (or lack thereof).
+
+At this point, you should just have to wait until the output stops. The public and private keys are now located in the directory showed earlier (~/.ssh by defualt). There should be two verions of the key. For RSA they would be _id\_rsa_ and _id\_rsa.pub_. The first one, _id\_rsa_ is the private key. Never, ever copy this somewhere else or give this out. It is private... The other, _id\_rsa.pub_ is the public key. When a server requests a key, this is the one they are referring to. More often than not, they simply want you to copy and past the contents of this file into a box.
+
 ### Add your SSH keys to GitHub
+Once you have your SSH key, you need to give it to your GitHub account. Note, you will need a key per device accessing GitHub. Since the servers use a NFS system for home directories, you only need a single SSH key for the entire cluster.
+
+Log into your GitHub account. In the top right-hand corner, click on your avatar to expand the menu. From that menu, select _Settings_. On the left-hand side of the screen you should see a menu labeled _Personal settings_. Select the seventh tab, _SSH and GPG keys_. This will bring you to the page where you can give GitHub your authentication keys.
+
+At the top of the screen, you should see _SSH keys_. To the right of that, select the green button labeled _New SSH key_. This will take you to a new screen. In the _Title_ box, give the key a meaningful title. For example, for your key on Novo-G, perhaps the title could be _Novo-G_. This is really just for organizational purposes.
+
+In the _Key_ box, copy and paste the contents of _id\_<algorithm>.pub_. If you used the default settings, the file should be called _id\_rsa.pub_ and be located in `home/UFAD/<gatorlink>/.ssh`.
+
+When everything is done, select the _Add SSH key_ button located directly under the _Key_ box. This should take you back to the _SSH and GPG keys_ page where your new key should now be displayed.
 
 ### Clone GitHub repositories using SSH
 Using SSH to clone your repositories is marginally different than the standard way to clone, however it uses your SSH keys to authenticate your profile. This removes the need to type in your password every time you want to push/pull your code, and significantly simplifies using two-factor authentication.
