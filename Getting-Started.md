@@ -87,5 +87,16 @@ git clone git@github.com:SHREC-UF/pathtracer_benchmark.git
 ```
 
 ## Configure the environment
+Before you can build or run the benchmark, you will first need to configure your environment. When using the compute cluster, we can do this using the following commands:
+```
+module load tbb ispc embree
+scl enable devtoolset-7 bash
+```
+
+The first command, `module load tbb ispc embree`, uses the [environment modules](http://modules.sourceforge.net/) available on the servers. These are used to import tools that you may wish to use while avoiding tool conflicts. In this case, the module load command is loading the default versions of the TBB module, ISPC module, and the Embree module.
+
+The second command, `scl enable devtoolset-7 bash`, is used to enable a newer version of GCC in CentOS. The issue we have on the servers is that CentOS, by default, uses older versions of a bunch of different tools. This is because it's typically the most stable option, and for enterprise applications this is desirable. Unfortunately, this means that the GCC used by default on the servers is 4.8.5. The issue with this is that Embree requires C++14, which is not supported by GCC 4.8.5. So by switching to devtoolset-7, the version of GCC used now is 7.3.1.
+
+At this point, you should have everything configured appropriately for building and running the benchmark on the servers.
 
 ## Run the benchmark
