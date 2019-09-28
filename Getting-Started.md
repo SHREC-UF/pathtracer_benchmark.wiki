@@ -34,7 +34,7 @@ Log into your GitHub account. In the top right-hand corner, click on your avatar
 
 At the top of the screen, you should see _SSH keys_. To the right of that, select the green button labeled _New SSH key_. This will take you to a new screen. In the _Title_ box, give the key a meaningful title. For example, for your key on Novo-G, perhaps the title could be _Novo-G_. This is really just for organizational purposes.
 
-In the _Key_ box, copy and paste the contents of _id\_<algorithm>.pub_. If you used the default settings, the file should be called _id\_rsa.pub_ and be located in `home/UFAD/<gatorlink>/.ssh`.
+In the _Key_ box, copy and paste the contents of _id\_<algorithm>.pub_. If you used the default settings, the file should be called _id\_rsa.pub_ and be located in `/home/UFAD/<gatorlink>/.ssh`.
 
 When everything is done, select the _Add SSH key_ button located directly under the _Key_ box. This should take you back to the _SSH and GPG keys_ page where your new key should now be displayed.
 
