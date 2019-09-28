@@ -109,3 +109,17 @@ The _quick\_build.sh_ file can be used after at least one full build has been do
 Again, we should be working on replacing these scripts with something more stable.
 
 ## Run the benchmark
+At this point, running the benchmark should be the same as running the [Path Tracer Embree tutorial](https://www.embree.org/tutorials.html). In this section we'll discuss the easiest way to confirm the benchmark is working correctly.
+
+Navigate to `</path/to/repo>/pathtracer_benchmark/tutorials/pathtracer/`. Use `mkdir models && cd models` to create a folder to hold the tutorial models and navigate into it. Use the following two commands to download and unpack the tutorial models:
+```
+wget https://github.com/embree/models/releases/download/release/crown.zip && unzip crown.zip
+wget https://github.com/embree/models/releases/download/release/asian_dragon.zip && unzip asian_dragon.zip
+```
+
+Use `cd ..` to get back to the directory with the _pathtracer_ executable. The last step is to run the following command:
+```
+./pathtracer -c models/crown/crown.ecs
+```
+
+If everything worked correctly, a box should open and shortly after you should start seeing images pop up. You should also see a lot of text being dumped into your shell. 
