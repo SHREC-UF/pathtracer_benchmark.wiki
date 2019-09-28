@@ -97,6 +97,6 @@ The first command, `module load tbb ispc embree`, uses the [environment modules]
 
 The second command, `scl enable devtoolset-7 bash`, is used to enable a newer version of GCC in CentOS. The issue we have on the servers is that CentOS, by default, uses older versions of a bunch of different tools. This is because it's typically the most stable option, and for enterprise applications this is desirable. Unfortunately, this means that the GCC used by default on the servers is 4.8.5. The issue with this is that Embree requires C++14, which is not supported by GCC 4.8.5. So by switching to devtoolset-7, the version of GCC used now is 7.3.1.
 
-At this point, you should have everything configured appropriately for building and running the benchmark on the servers.
+At this point, you should have everything configured appropriately for building and running the benchmark on the servers. You will either need to do this every time you log into a server, or add these commands to your _.bashrc_ file. While the first option is a little more work, it will prevent tool conflicts in the future when you forget what you imported in your _.bashrc_.
 
 ## Run the benchmark
