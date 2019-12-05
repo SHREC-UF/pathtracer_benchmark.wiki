@@ -1,1 +1,1 @@
-Todo
+Welcome to the wiki page for the Pathtracer Benchmark. See the sidebar for a table of contents.
