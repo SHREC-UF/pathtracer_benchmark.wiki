@@ -1,5 +1,5 @@
-[Getting Started][gettingstarted]<br/>
 [Cloning the Repository][cloningtherepository]<br/>
+[Building the Benchmark][buildingthebenchmark]<br/>
 
-[gettingstarted]: https://github.com/SHREC-UF/pathtracer_benchmark/wiki/Getting-Started
+[buildingthebenchmark]: https://github.com/SHREC-UF/pathtracer_benchmark/wiki/Building-the-Benchmark
 [cloningtherepository]: https://github.com/SHREC-UF/pathtracer_benchmark/wiki/Cloning-the-Repository
