@@ -3,7 +3,7 @@ This getting started guide assumes you are using Novo-G to build and/or run the 
 ## Download the benchmark
 The easiest way to download the benchmark, and code from GitHub in general, is to clone the repo using SSH. To do this, all you need to do is add the _public_ SSH key for your user on the system you want to us and pull the repo using the SSH version of the clone command.
 
-### Creating a SSH key
+### Creating an SSH key
 For a more detailed explanation as what the commands are doing, or just SSH authentication in general, check out [www.ssh.com](https://www.ssh.com/ssh/keygen/). In this short explanation, we'll be using the `ssh-keygen` without arguments to create the most basic public-private key pairing.
 
 To generate your key, use the following command in an active shell:
