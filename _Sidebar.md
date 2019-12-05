@@ -4,4 +4,4 @@
 
 [home]: https://github.com/SHREC-UF/pathtracer_benchmark/wiki
 [gettingstarted]: https://github.com/SHREC-UF/pathtracer_benchmark/wiki/Getting-Started
-[cloningtherepository] : https://github.com/SHREC-UF/pathtracer_benchmark/wiki/Cloning-the-Repository
+[cloningtherepository]: https://github.com/SHREC-UF/pathtracer_benchmark/wiki/Cloning-the-Repository
